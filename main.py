@@ -1,27 +1,45 @@
 #!/usr/bin/env python3
-"""Entry u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b — Write the Letter a Friend Needs After Their First Crypto Mistake.
-Writes the entry text to /output/entry.txt using only the standard library; output is deterministic.
+"""Entry: Write the Letter a Friend Needs After Their First Crypto Mistake.
+
+Menulis surat final ke /output/entry.txt (fallback: ./output/entry.txt).
+Deterministik: teks yang sama persis di setiap run.
 """
+
 import os
+import sys
 
-TEXT = "Hey Sam,\n\nI know the feeling — staring at the $340 you put into that coin at 2 a.m., watching it become $41 by breakfast, and wondering if you're the only person this stupid. You're not alone. I did the same thing in 2021, with $500 and a coin whose name I can't even spell now.\n\nHere's the one thing I kept: never put in money you need to sleep. Everything else — the charts, the Discords, the 'next big thing' — is noise. If you can sleep, you can think clearly. If you can think clearly, you can learn.\n\nThe $299 is tuition, not a verdict. You paid it once; you don't have to keep paying it.\n\nStill here,\n— your friend who also bought the top"
 MAX_CHARS = 700
-ONE_LINE = False
 
-def validate(text):
-    if not text.strip():
-        raise SystemExit("entry must not be blank")
+LETTER = """Dear Mara,
+
+You didn't lose $1,840 on Tuesday at 11:47 p.m. You lost the deposit on the flat near your mum's hospital — the one with the lift, so she could come home after chemo. I know, because in March you sent me that listing with three exclamation marks.
+
+That money is not coming back. The contract is renounced, the liquidity drained, and refreshing the chart at 3 a.m. won't resurrect it. So grieve it once, like a person — not hourly, like a slot machine.
+
+Then buy what the loss was trying to buy: call the landlord tonight, tell him the truth, and ask if $900 still holds the flat. Shame grows in silence. It dies in one honest phone call.
+
+I'll stay on the line while you make it.
+
+— D."""
+
+
+def main() -> int:
+    text = LETTER.strip()
+    if not text:
+        print("entry kosong", file=sys.stderr)
+        return 1
     if len(text) > MAX_CHARS:
-        raise SystemExit(f"entry is {len(text)} chars, over the {MAX_CHARS} cap")
-    if ONE_LINE and ("\n" in text or "\r" in text):
-        raise SystemExit("entry must be exactly one line")
+        print(f"entry {len(text)} karakter, melebihi maks {MAX_CHARS}", file=sys.stderr)
+        return 1
 
-def main():
-    validate(TEXT)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
-    print(f"wrote {len(TEXT)} chars to /output/entry.txt")
+    out_dir = "/output" if os.path.isdir("/output") else os.path.join(os.getcwd(), "output")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text + "\n")
+    print(f"wrote {len(text)} chars to {out_path}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

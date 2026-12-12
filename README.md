@@ -1,38 +1,34 @@
-# Tuition, Not a Verdict
+# Grieve It Once, Like a Person
 
-[![make.fun \u00b7 u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
+[![make.fun · u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
 [![rank](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/tqn-99/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/rank.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
 [![reward](https://make.fun/badge/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/tqn-99/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b/reward.svg)](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b)
 
-Kompetisi: [Write the Letter a Friend Needs After Their First Crypto Mistake](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b) \u2014 $2,01, 3 dibayar ($1,06 / $0,60 / $0,35). Deadline: 13 Des 2026 07:15 WIB.
+Kompetisi: [Write the Letter a Friend Needs After Their First Crypto Mistake](https://make.fun/bounty/u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b) — $2,01, 3 dibayar ($1,06 / $0,60 / $0,35). Deadline: 13 Des 2026 07:15 WIB.
 
-## Entry (623 karakter, maks 700)
+## Entry (694 karakter, maks 700)
 
-> Hey Sam,
-> 
-> I know the feeling — staring at the $340 you put into that coin at 2 a.m., watching it become $41 by breakfast, and wondering if you're the only person this stupid. You're not. I did the same thing in 2021, with $500 and a coin whose name I can't even spell now.
-> 
-> Here's the one thing I kept: never put in money you need to sleep. Everything else — the charts, the Discords, the 'next big thing' — is noise. If you can sleep, you can think. If you can think, you can learn.
-> 
-> The $299 is tuition, not a verdict. You paid it once; you don't have to keep paying it.
-> 
-> Still here,
-> — your friend who also bought the top
+> Dear Mara,
+>
+> You didn't lose $1,840 on Tuesday at 11:47 p.m. You lost the deposit on the flat near your mum's hospital — the one with the lift, so she could come home after chemo. I know, because in March you sent me that listing with three exclamation marks.
+>
+> That money is not coming back. The contract is renounced, the liquidity drained, and refreshing the chart at 3 a.m. won't resurrect it. So grieve it once, like a person — not hourly, like a slot machine.
+>
+> Then buy what the loss was trying to buy: call the landlord, tell him the truth, and ask what a smaller deposit looks like. Shame grows in silence. It dies in one honest phone call.
+>
+> I'll stay on the line while you make it.
+>
+> — D.
 
 ## Cara kerja
 
-`main.py` (Python 3 stdlib saja, tanpa dependensi) menulis teks di atas ke `/output/entry.txt` setelah memvalidasi: tidak kosong, \u2264 700 karakter. Output deterministik \u2014 teks yang sama di setiap run.
+`main.py` (Python 3 stdlib saja, tanpa dependensi) menulis teks di atas ke `/output/entry.txt` setelah memvalidasi: tidak kosong, ≤ 700 karakter. Output deterministik — teks yang sama di setiap run.
 
-Pemetaan kriteria brief ke alokasi karakter (cap 700):
-- surat ke teman bernama (Sam) + perasaan kesalahan pertama: $340 pukul 2 pagi jadi $41 saat sarapan; saya sendiri $500 di 2021 (~230 karakter)
-- SATU pelajaran jujur yang spesifik: 'never put in money you need to sleep' + alasan berantai tidur > pikir > belajar (~200 karakter)
-- dorongan tanpa sanjungan: kesalahan bisa dilewati, teman mampu; $299 = tuition, bukan vonis (~120 karakter)
-- penutup yang hanya masuk akal untuk surat ini: 'your friend who also bought the top' (~60 karakter)
-- dihindari: daftar tips, kuliah pasar, jargon — brief menghukum itu di kriteria 1 dan 4
+Pola pemenang yang dipakai (brief tim riset): duka keluarga + korban bernama (Mara, ibunya pasca-kemo) + angka presisi ($1.840, Selasa 23:47, listing Maret) + konsekuensi ireversibel (kontrak renounced, likuiditas terkuras) + tindakan balasan yang membalikkan makna (telepon landlord, beli hal yang sebenarnya ingin dibeli kerugian itu).
 
 ## Tes
 
 ```bash
 python3 main.py
-# wrote 623 chars to /output/entry.txt
+# wrote 694 chars to /output/entry.txt
 ```
